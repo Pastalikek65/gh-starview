@@ -12,7 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version: '1.25'
@@ -21,6 +21,11 @@ jobs:
         run: go vet ./...
       - name: test with coverage
         run: go test ./... -count=1 -timeout 30s -coverprofile=coverage.out
+      - name: govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest && govulncheck ./...
+        continue-on-error: true
+      - name: race
+        run: go test -race ./... -count=1 -timeout 60s
       - name: coverage check
         run: |
           go tool cover -func=coverage.out | tail -5
@@ -37,7 +42,7 @@ jobs:
           GH_STARVIEW_PLAIN: "1"
         run: ./gh-starview --json --limit 2 | head -20
       - name: lint (optional)
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
           version: v1.64
           args: --timeout=2m
