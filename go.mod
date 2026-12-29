@@ -3,7 +3,7 @@ module github.com/Pastalikek65/gh-starview
 go 1.25.0
 
 require (
-	github.com/charmbracelet/bubbletea v1.3.10
+	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.0
 	github.com/mattn/go-runewidth v0.0.28
 	github.com/spf13/cobra v1.10.2
